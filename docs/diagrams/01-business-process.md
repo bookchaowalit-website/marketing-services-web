@@ -27,7 +27,7 @@ flowchart LR
 
 Sources: `lib/services.ts`, `lib/use-stored-state.ts`, `app/api/mcp/route.ts`, `app/opengraph-image.tsx`, `app/twitter-image.tsx`, `lib/sentry.ts`, `next.config.ts`, `.github/workflows/ci.yml`, `README.md`, `PRODUCT.md`
 
-ข้อเท็จจริงจากโค้ด: แก้ไขรายการที่มีอยู่ไม่ได้ (ลบได้อย่างเดียว); รายการที่ผู้ใช้เพิ่มไม่ออกจาก browser และ MCP เห็นแค่รายการตัวอย่าง; การเพิ่มโดยไม่มีชื่อถูกปฏิเสธอ้างจาก `PRODUCT.md` [ต้องยืนยัน กับ `app/page.tsx`]
+ข้อเท็จจริงจากโค้ด: แก้ไขรายการที่มีอยู่ไม่ได้ (ลบได้อย่างเดียว); รายการที่ผู้ใช้เพิ่มไม่ออกจาก browser และ MCP เห็นแค่รายการตัวอย่าง; การเพิ่มโดยไม่มีชื่อถูกปฏิเสธ (ตรวจกับ `app/page.tsx`); รายงาน error ไป Sentry เป็นข้อยกเว้นเดียวที่ออกจาก browser และ `lib/sentry.ts` ตัดข้อมูลที่ผู้ใช้กรอกออก
 
 ## To-Be (PRODUCT.md §Live URL and deploy state)
 
