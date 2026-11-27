@@ -15,7 +15,9 @@ flowchart LR
   LIST --> ACT
   ACT -->|"add without a name"| REF["not added"]
   ACT -->|"add ok: new line on top"| SAVE["write lines to localStorage"]
-  ACT -->|"remove"| SAVE
+  ACT -->|"remove: saved at once"| SAVE
+  SAVE -.->|"after remove"| UNDO["Undo toast: restores the removed lines at their old place and saves again"]
+  SAVE -->|"write fails, storage full or blocked"| KEEP["change shown this visit only, may be gone on reload"]
   ACT --> CNT["counters: lines, available, showing"]
   AG["Caller POST /api/mcp"] --> MCP["JSON-RPC: get_all, get_by_id, search over the sample lines only"]
   MCP -->|"unknown tool or method"| ERR["JSON-RPC error"]
@@ -27,7 +29,7 @@ flowchart LR
 
 Sources: `lib/services.ts`, `lib/use-stored-state.ts`, `app/api/mcp/route.ts`, `app/opengraph-image.tsx`, `app/twitter-image.tsx`, `lib/sentry.ts`, `next.config.ts`, `.github/workflows/ci.yml`, `README.md`, `PRODUCT.md`
 
-ข้อเท็จจริงจากโค้ด: แก้ไขรายการที่มีอยู่ไม่ได้ (ลบได้อย่างเดียว); รายการที่ผู้ใช้เพิ่มไม่ออกจาก browser และ MCP เห็นแค่รายการตัวอย่าง; การเพิ่มโดยไม่มีชื่อถูกปฏิเสธ (ตรวจกับ `app/page.tsx`); รายงาน error ไป Sentry เป็นข้อยกเว้นเดียวที่ออกจาก browser และ `lib/sentry.ts` ตัดข้อมูลที่ผู้ใช้กรอกออก
+ข้อเท็จจริงจากโค้ด: แก้ไขรายการที่มีอยู่ไม่ได้ (ลบได้อย่างเดียว); รายการที่ผู้ใช้เพิ่มไม่ออกจาก browser และ MCP เห็นแค่รายการตัวอย่าง; การเพิ่มโดยไม่มีชื่อถูกปฏิเสธ (ตรวจกับ `app/page.tsx`); รายงาน error ไป Sentry เป็นข้อยกเว้นเดียวที่ออกจาก browser; `scrubEvent` ใน `lib/sentry.ts` ลบ `request`, `user`, breadcrumbs, `extra`, ตัวแปรใน stack frame และ context ที่ไม่อยู่ในรายการปลอดภัย กับตัด query/fragment ออกจาก URL ในข้อความ แต่ข้อความ error ที่เป็นข้อความธรรมดายังอาจมีข้อมูลที่ผู้ใช้กรอก
 
 ## To-Be (PRODUCT.md §Live URL and deploy state)
 
