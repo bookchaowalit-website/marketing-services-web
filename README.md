@@ -3,7 +3,7 @@
 A browser-local catalog of service lines: three authored sample lines, plus your own with a name, details and a state
 (Available, Draft, Paused). Search, filter by state and remove. Lines are kept in this browser's localStorage only.
 
-Live: https://services.bookchaowalit.com (deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`).
+Live: https://services.bookchaowalit.com (Vercel Git deploy: a push to `main` starts a deploy; see `PRODUCT.md`).
 
 ## What it does not do
 
