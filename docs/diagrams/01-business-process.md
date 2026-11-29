@@ -24,7 +24,7 @@ flowchart LR
   CRAWL["Crawler or share preview"] --> OG["generated opengraph and twitter images"]
   ERRS["Browser or server error"] --> SEN["Sentry, errors only, only when NEXT_PUBLIC_SENTRY_DSN is set"]
   DEV["Push to main"] --> CI["CI: shared ci-node + security workflows"]
-  DEV --> OWN["Vercel Git link deploys every push to main (verified 2026-11-28; not gated by CI)"] --> LIVE["Live site: production = 52cb296 (main HEAD e9070bf is ahead only by docs/ commits)"]
+  DEV --> OWN["Vercel Git link builds every push to main, production updates when the build succeeds (verified 2026-11-28; not gated by CI)"] --> LIVE["Live site: production = 52cb296 (main HEAD e9070bf is ahead only by docs/ commits)"]
 ```
 
 Sources: `lib/services.ts`, `lib/use-stored-state.ts`, `app/api/mcp/route.ts`, `app/opengraph-image.tsx`, `app/twitter-image.tsx`, `lib/sentry.ts`, `next.config.ts`, `.github/workflows/ci.yml`, `README.md`, `PRODUCT.md`
